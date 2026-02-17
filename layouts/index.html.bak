@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ .Site.Title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --brand: #d4a017;
+      --brand2: #0ea5e9;
+      --line: rgba(255,255,255,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:#070a0f;
+      color:var(--text);
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(7,10,15,.75);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{
+      display:flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.3px
+    }
+    .pill{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      padding:6px 10px;border-radius:999px
+    }
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 16px;border-radius:10px;
+      font-weight:600;text-decoration:none;
+      border:1px solid var(--line);
+      transition:transform .08s ease, opacity .08s ease;
+    }
+    .btn:hover{transform:translateY(-1px);opacity:.95}
+    .btn-primary{background:var(--brand);color:#0b0f14;border-color:transparent}
+    .btn-ghost{background:transparent}
+    .hero{
+      position:relative;
+      min-height:82vh;
+      display:flex;align-items:center;
+      background:
+        linear-gradient(180deg, rgba(7,10,15,.25), rgba(7,10,15,.92)),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=80")
+        center/cover no-repeat;
+      border-bottom:1px solid var(--line);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns: 1.2fr .8fr;
+      gap:28px;align-items:center;padding:70px 0;
+    }
+    .kicker{
+      color:var(--brand);
+      font-weight:700;letter-spacing:.14em;
+      text-transform:uppercase;font-size:12px;
+    }
+    h1{
+      margin:12px 0 12px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.05;
+    }
+    .sub{
+      color:rgba(229,231,235,.88);
+      font-size: clamp(14px, 1.6vw, 18px);
+      line-height:1.6;
+      max-width:52ch;
+    }
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .trust-row{
+      margin-top:22px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      color:var(--muted);font-size:13px;
+    }
+    .trust-item{
+      border:1px solid var(--line);
+      background:rgba(17,24,39,.45);
+      padding:10px 12px;border-radius:12px;
+    }
+    .panel{
+      background:rgba(17,24,39,.60);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+    .panel h3{margin:0 0 10px;font-size:16px}
+    .panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .panel-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+    .panel-list li{
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.35);
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:13px;color:rgba(229,231,235,.9);
+    }
+
+    section{padding:70px 0}
+    .section-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap}
+    .section-head h2{margin:0;font-size:28px}
+    .section-head p{margin:0;color:var(--muted);max-width:60ch;line-height:1.6}
+
+    .value-strip{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:12px;margin-top:18px;
+    }
+    .value{
+      background:rgba(17,24,39,.55);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+    }
+    .value b{display:block;margin-bottom:6px}
+    .value span{color:var(--muted);font-size:13px;line-height:1.5}
+
+    .grid{
+      display:grid;gap:14px;margin-top:24px;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+    .card{
+      background:rgba(17,24,39,.60);
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+    }
+    .card .img{
+      height:160px;
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+    .card .body{padding:16px}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+    .card .link{color:var(--brand);text-decoration:none;font-weight:700;font-size:13px}
+
+    .two-col{
+      display:grid;gap:16px;margin-top:24px;
+      grid-template-columns: 1.1fr .9fr;
+      align-items:start;
+    }
+
+    .quotes{
+      display:grid;gap:14px;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      margin-top:24px;
+    }
+    .quote{
+      border:1px solid var(--line);
+      background:rgba(17,24,39,.55);
+      border-radius:18px;padding:16px;
+    }
+    .stars{color:var(--brand);letter-spacing:2px;font-size:12px}
+    .quote p{margin:10px 0;color:rgba(229,231,235,.9);font-size:13px;line-height:1.6}
+    .quote span{color:var(--muted);font-size:12px}
+
+    .gallery{
+      display:grid;gap:12px;margin-top:24px;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+    }
+    .shot{
+      height:140px;border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(17,24,39,.55);
+      overflow:hidden;
+    }
+    .shot img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .cta{
+      background:
+        radial-gradient(1000px 300px at 20% 10%, rgba(212,160,23,.18), transparent 60%),
+        radial-gradient(900px 300px at 80% 20%, rgba(14,165,233,.18), transparent 60%),
+        rgba(17,24,39,.55);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+    .cta-inner{
+      display:grid;gap:18px;align-items:center;
+      grid-template-columns: 1.2fr .8fr;
+      padding:70px 0;
+    }
+    form{display:grid;gap:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.55);
+      color:var(--text);
+      outline:none;
+      font-family:inherit;
+      font-size:14px;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .small{color:var(--muted);font-size:12px;line-height:1.5}
+
+    footer{padding:26px 0;color:var(--muted);font-size:12px}
+
+    @media (max-width: 920px){
+      .hero-grid, .two-col, .cta-inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .quotes{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .value-strip{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div>SR Home Repair Co.</div>
+          <div class="pill">Waterloo, IA</div>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="#services">Services</a>
+          <a class="btn btn-ghost" href="#work">Work</a>
+          <a class="btn btn-primary" href="#quote">Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Premium repairs & installs</div>
+          <h1>Clean Work. Clear Pricing. No Headaches.</h1>
+          <p class="sub">
+            SR Home Repair Co. delivers professional repairs, flooring installs, and upgrade projects across
+            Waterloo & Cedar Falls. Fast communication, clean finishes, and work you can trust.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quote">Get a Free Estimate</a>
+            <a class="btn btn-ghost" href="#work">See Recent Work</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item">✔ Locally owned</div>
+            <div class="trust-item">✔ Respectful, clean work</div>
+            <div class="trust-item">✔ Transparent scope</div>
+            <div class="trust-item">✔ Quality materials</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Popular Requests</h3>
+          <p>Quick turn jobs and upgrade projects — done right.</p>
+          <ul class="panel-list">
+            <li>Flooring: LVP & laminate installs</li>
+            <li>Drywall repair + paint touch-ups</li>
+            <li>Cabinet installs & hardware upgrades</li>
+            <li>Minor plumbing repairs (leaks, faucets)</li>
+            <li>TV mounting & fixture installs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p>Focused services that homeowners actually need — priced clearly and delivered professionally.</p>
+      </div>
+
+      <div class="value-strip">
+        <div class="value"><b>Clear Scope</b><span>No vague “handyman” surprises — we define the job before we start.</span></div>
+        <div class="value"><b>Clean Finish</b><span>Respect for your home. Protection, cleanup, and sharp details.</span></div>
+        <div class="value"><b>Fast Response</b><span>Quick estimates, direct communication, and scheduling that sticks.</span></div>
+        <div class="value"><b>Quality Work</b><span>Materials + technique that hold up, not shortcuts.</span></div>
+      </div>
+
+      <div class="grid">
+
+  <div class="card">
+    <div class="img" style="background-image: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.6)), url('/images/flooring.jpg');"></div>
+
+
+    <div class="body">
+      <h3>Flooring Installation</h3>
+      <p>LVP & laminate installs, transitions, trim, and clean finishing for a premium look.</p>
+      <a class="link" href="#quote">Request an estimate →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="img" style="background-image: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.6)), url('/images/repairs.jpg');"></div>
+
+
+    <div class="body">
+      <h3>Repairs & Maintenance</h3>
+      <p>Drywall, paint, doors, trim, small fixes – handled fast and correctly.</p>
+      <a class="link" href="#quote">Request an estimate →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="img" style="background-image: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.6)), url('/images/installations.jpg');"></div>
+
+
+    <div class="body">
+      <h3>Installations</h3>
+      <p>Cabinets, countertops, fixtures, TV mounts – straight, secure, and finished clean.</p>
+      <a class="link" href="#quote">Request an estimate →</a>
+    </div>
+  </div>
+
+</div>
+
+
+
+            
+            
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img" style="background-image:linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80');"></div>
+
+          <div class="body">
+            <h3>Repairs & Maintenance</h3>
+            <p>Drywall, paint, doors, trim, small fixes — handled fast and correctly.</p>
+            <a class="link" href="#quote">Request an estimate →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img" style="background-image:linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80');"></div>
+          <div class="body">
+            <h3>Installations</h3>
+            <p>Cabinets, countertops, fixtures, TV mounts — straight, secure, and finished clean.</p>
+            <a class="link" href="#quote">Request an estimate →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="section-head">
+        <h2>Recent Work</h2>
+        <p>Use real job photos here. Even phone pictures build trust when they’re clean and consistent.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="shot"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Project photo"></div>
+        <div class="shot"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" alt="Project photo"></div>
+        <div class="shot"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6b3?auto=format&fit=crop&w=1200&q=80" alt="Project photo"></div>
+        <div class="shot"><img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1200&q=80" alt="Project photo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>What Homeowners Say</h2>
+        <p>Three short reviews beat a wall of text. Keep them specific (time, cleanliness, quality).</p>
+      </div>
+
+      <div class="quotes">
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“Clear communication, showed up on time, and the flooring looks perfect. Cleaned up everything.”</p>
+          <span>— Homeowner, Waterloo</span>
+        </div>
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“Fixed the leak fast and explained the options without upselling. Professional work.”</p>
+          <span>— Homeowner, Cedar Falls</span>
+        </div>
+        <div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>“Install was clean and straight. Attention to detail was better than the last contractor we used.”</p>
+          <span>— Homeowner, Evansdale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="quote">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <div class="kicker">Fast estimates</div>
+          <h2 style="margin:10px 0 10px;">Get a Free Estimate</h2>
+          <p style="margin:0;color:var(--muted);line-height:1.7;max-width:60ch;">
+            Tell us what you need. We’ll respond with next steps and a clear estimate based on scope.
+          </p>
+          <p class="small" style="margin-top:12px;">
+            Tip: include photos and measurements for faster pricing.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;">Request Form</h3>
+          <!-- Later we can wire this to Formspree or your email backend -->
+          <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="text" placeholder="City (Waterloo / Cedar Falls / etc.)" required>
+            <textarea placeholder="What do you need done? (Include measurements/photos if possible)" required></textarea>
+            <button class="btn btn-primary" type="submit">Request Estimate</button>
+          </form>
+          <div class="small" style="margin-top:10px;">
+            Prefer to call? Add your phone link here: <b>(###) ###-####</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © {{ now.Year }} SR Home Repair Co. • Waterloo, IA • Built for speed & trust
+    </div>
+  </footer>
+</body>
+</html>
