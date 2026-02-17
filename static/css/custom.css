@@ -12,3 +12,8 @@ a.btn {
 a {
   color: #2563eb;
 }
+.hero-note {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
